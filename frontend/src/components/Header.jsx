@@ -31,7 +31,7 @@ const Header = () => {
           <div className="flex items-center justify-between">
             {/* Logo and Brand */}
             <div className="flex items-center">
-              <Link to="/" className="flex items-center space-x-2">
+              <Link to="/admin" className="flex items-center space-x-2">
                 <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
                   <FileText className="h-5 w-5 text-white" />
                 </div>
@@ -49,9 +49,9 @@ const Header = () => {
             {/* Navigation */}
             <nav className="hidden md:flex items-center space-x-1">
               <Link
-                to="/"
+                to="/admin"
                 className={`flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                  isActive("/")
+                  isActive("/admin")
                     ? "bg-blue-100 text-blue-700"
                     : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
                 }`}
@@ -61,9 +61,9 @@ const Header = () => {
               </Link>
 
               <Link
-                to="/forms"
+                to="/admin/forms"
                 className={`flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                  isActive("/forms")
+                  isActive("/admin/forms")
                     ? "bg-blue-100 text-blue-700"
                     : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
                 }`}
@@ -71,36 +71,12 @@ const Header = () => {
                 <FileText className="h-4 w-4" />
                 <span>Forms</span>
               </Link>
-
-              <Link
-                to="/submit"
-                className={`flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                  isActive("/submit")
-                    ? "bg-blue-100 text-blue-700"
-                    : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-                }`}
-              >
-                <Users className="h-4 w-4" />
-                <span>Submit Form</span>
-              </Link>
-
-              <Link
-                to="/manager"
-                className={`flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                  isActive("/manager")
-                    ? "bg-blue-100 text-blue-700"
-                    : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-                }`}
-              >
-                <BarChart3 className="h-4 w-4" />
-                <span>Manager</span>
-              </Link>
             </nav>
 
             {/* Actions and User Profile */}
             <div className="flex items-center space-x-3">
               <Link
-                to="/forms/new"
+                to="/admin/forms/new"
                 className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors"
               >
                 <FileText className="h-4 w-4 mr-2" />

@@ -1,13 +1,71 @@
 import React from "react";
 import { useAuth } from "../contexts/AuthContext";
-import { LogIn, Shield, Users, FileText, CheckCircle } from "lucide-react";
+import { useLocation } from "react-router-dom";
+import {
+  LogIn,
+  Shield,
+  Users,
+  FileText,
+  CheckCircle,
+  BarChart3,
+  Settings,
+} from "lucide-react";
 
 const LoginPage = () => {
   const { login } = useAuth();
+  const location = useLocation();
 
   const handleLogin = () => {
     login();
   };
+
+  // Determine context based on the intended route
+  const getContextInfo = () => {
+    const path = location.pathname;
+
+    if (path.startsWith("/submit-form")) {
+      return {
+        title: "Submit Forms",
+        subtitle: "Sign in to access and fill out available forms",
+        features: [
+          "Access published forms",
+          "Submit form data securely",
+          "Track your submissions",
+          "Save drafts and continue later",
+        ],
+        icon: Users,
+        color: "blue",
+      };
+    } else if (path.startsWith("/manager-dashboard")) {
+      return {
+        title: "Manager Dashboard",
+        subtitle: "Sign in to review and approve form submissions",
+        features: [
+          "Review form submissions",
+          "Approve or reject submissions",
+          "View submission analytics",
+          "Manage approval workflows",
+        ],
+        icon: BarChart3,
+        color: "green",
+      };
+    } else {
+      return {
+        title: "Admin Panel",
+        subtitle: "Sign in to access the full form management system",
+        features: [
+          "Create and manage custom forms",
+          "Set up approval workflows",
+          "Access detailed analytics and reports",
+          "Manage user permissions",
+        ],
+        icon: Settings,
+        color: "purple",
+      };
+    }
+  };
+
+  const contextInfo = getContextInfo();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 flex items-center justify-center px-4">
@@ -16,15 +74,13 @@ const LoginPage = () => {
         <div className="text-center">
           <div className="flex justify-center">
             <div className="bg-white rounded-full p-3 shadow-lg">
-              <Shield className="h-12 w-12 text-blue-600" />
+              <contextInfo.icon className="h-12 w-12 text-blue-600" />
             </div>
           </div>
           <h2 className="mt-6 text-3xl font-bold text-white">
-            OGDCL Form System
+            {contextInfo.title}
           </h2>
-          <p className="mt-2 text-sm text-blue-100">
-            Sign in with your Microsoft account to access the form builder
-          </p>
+          <p className="mt-2 text-sm text-blue-100">{contextInfo.subtitle}</p>
         </div>
 
         {/* Login Card */}
@@ -44,22 +100,12 @@ const LoginPage = () => {
                 What you can do:
               </h3>
               <ul className="text-sm text-gray-600 space-y-2">
-                <li className="flex items-center">
-                  <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                  Create and manage custom forms
-                </li>
-                <li className="flex items-center">
-                  <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                  Review and approve submissions
-                </li>
-                <li className="flex items-center">
-                  <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                  Access detailed analytics and reports
-                </li>
-                <li className="flex items-center">
-                  <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                  Collaborate with team members
-                </li>
+                {contextInfo.features.map((feature, index) => (
+                  <li key={index} className="flex items-center">
+                    <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
+                    {feature}
+                  </li>
+                ))}
               </ul>
             </div>
 
