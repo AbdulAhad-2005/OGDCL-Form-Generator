@@ -45,7 +45,7 @@ const mockSubmissions = [
 // Get all submissions
 export const getSubmissions = async (req, res) => {
   try {
-    const { status, submitted_by, form_id } = req.query;
+    const { status, submitter_email, form_id } = req.query;
 
     let query = supabase.from("submissions").select(`
         id,
@@ -54,7 +54,6 @@ export const getSubmissions = async (req, res) => {
         submitted_at,
         submitter_name,
         submitter_email,
-        submitted_by,
         ip_address,
         status,
         forms (
@@ -68,8 +67,8 @@ export const getSubmissions = async (req, res) => {
       query = query.eq("status", status);
     }
 
-    if (submitted_by) {
-      query = query.eq("submitted_by", submitted_by);
+    if (submitter_email) {
+      query = query.eq("submitter_email", submitter_email);
     }
 
     if (form_id) {
@@ -115,7 +114,7 @@ export const getSubmissions = async (req, res) => {
 export const getFormSubmissions = async (req, res) => {
   try {
     const { formId } = req.params;
-    const { status, submitted_by } = req.query;
+    const { status, submitter_email } = req.query;
 
     let query = supabase
       .from("submissions")
@@ -135,8 +134,8 @@ export const getFormSubmissions = async (req, res) => {
       query = query.eq("status", status);
     }
 
-    if (submitted_by) {
-      query = query.eq("submitted_by", submitted_by);
+    if (submitter_email) {
+      query = query.eq("submitter_email", submitter_email);
     }
 
     const { data, error } = await query.order("created_at", {
@@ -217,7 +216,7 @@ export const createSubmission = async (req, res) => {
     const {
       form_id,
       submission_data,
-      submitted_by = "anonymous",
+      submitter_email = "anonymous",
       submission_ip,
     } = req.body;
 
@@ -251,9 +250,8 @@ export const createSubmission = async (req, res) => {
       form_id,
       data: submission_data, // Keep as 'data' to match database schema
       submitted_at: new Date().toISOString(),
-      submitter_name: req.user?.name || submitted_by || "anonymous",
-      submitter_email: req.user?.email || "",
-      submitted_by: req.user?.email || submitted_by || "anonymous", // Add submitted_by field
+      submitter_name: req.user?.name || submitter_email || "anonymous",
+      submitter_email: req.user?.email || submitter_email || "anonymous",
       ip_address: submission_ip || req.ip,
       status: initialStatus,
     };

@@ -167,7 +167,7 @@ const FormSubmissionPage = () => {
       const submissionData = {
         form_id: formId,
         submission_data: formData,
-        submitted_by: formData["submitter_name"] || "Anonymous",
+        submitter_email: formData["submitter_email"] || formData["submitter_name"] || "Anonymous",
       };
 
       await submissionsAPI.create(submissionData);

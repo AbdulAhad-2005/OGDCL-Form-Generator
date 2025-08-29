@@ -139,7 +139,7 @@ export const getApproval = async (req, res) => {
         submissions (
           id,
           data,
-          submitted_by,
+          submitter_email,
           created_at,
           forms (
             id,

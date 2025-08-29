@@ -354,7 +354,7 @@ const Dashboard = () => {
                           {submission.forms?.title || "Unknown Form"}
                         </p>
                         <p className="text-xs text-gray-500 mt-1">
-                          Submitted by: {submission.submitted_by || "Anonymous"}
+                          Submitted by: {submission.submitter_email || submission.submitter_name || "Anonymous"}
                         </p>
                         <p className="text-xs text-gray-400 mt-1">
                           {new Date(submission.created_at).toLocaleDateString()}{" "}

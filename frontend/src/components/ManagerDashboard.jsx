@@ -144,20 +144,66 @@ const ManagerDashboard = () => {
     const fieldInStructure =
       formStructure?.form_config?.fields?.find((f) => f.id === field.id) ||
       formStructure?.fields?.find((f) => f.id === field.id);
+    
+    // If field not found in structure, try to extract type from field id
+    let fieldType = fieldInStructure?.type || field.type || "text";
+    
+    // Check if this is a password field and hide it
+    if (fieldType === "password" || field.id?.toLowerCase().includes("password")) {
+      return null; // Don't display password fields
+    }
+    
     const fieldLabel =
-      fieldInStructure?.label || field.label || `Field ${field.id}`;
+      fieldInStructure?.label || field.label || formatFieldLabel(field.id);
 
     // Format values based on field type
     let displayValue = value;
-    if (field.type === "checkbox" && Array.isArray(value)) {
+    if (fieldType === "checkbox" && Array.isArray(value)) {
       displayValue = value.join(", ");
-    } else if (field.type === "file" && value) {
+    } else if (fieldType === "file" && value) {
       displayValue = value.name || value;
     } else if (!value && value !== 0) {
       displayValue = "Not provided";
     }
 
     return { label: fieldLabel, value: displayValue };
+  };
+
+  // Helper function to format field IDs into readable labels
+  const formatFieldLabel = (fieldId) => {
+    if (!fieldId) return "Unknown Field";
+    
+    // Convert field-0, field-1, etc. to readable names
+    const commonFieldMappings = {
+      'field-0': 'Name',
+      'field-1': 'Email',
+      'field-2': 'Phone',
+      'field-3': 'Message',
+      'field-4': 'Subject',
+      'field-5': 'Address',
+      'name': 'Name',
+      'email': 'Email',
+      'phone': 'Phone',
+      'message': 'Message',
+      'subject': 'Subject',
+      'address': 'Address',
+      'company': 'Company',
+      'position': 'Position',
+      'department': 'Department'
+    };
+    
+    // Check if we have a predefined mapping
+    if (commonFieldMappings[fieldId]) {
+      return commonFieldMappings[fieldId];
+    }
+    
+    // Convert camelCase or snake_case to title case
+    return fieldId
+      .replace(/[-_]/g, ' ')
+      .replace(/([a-z])([A-Z])/g, '$1 $2')
+      .split(' ')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(' ');
   };
 
   const handleApproval = async (approvalId, action, comments = "") => {
@@ -602,6 +648,9 @@ const ManagerDashboard = () => {
                     ([fieldKey, value]) => {
                       // Skip empty values and system fields
                       if (!value || fieldKey.startsWith("_")) return null;
+                      
+                      // Skip password fields completely
+                      if (fieldKey.toLowerCase().includes("password")) return null;
 
                       // Try to get proper field info from form structure
                       const fieldInfo = getFieldDisplayValue(
