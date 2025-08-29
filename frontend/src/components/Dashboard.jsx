@@ -110,7 +110,7 @@ const Dashboard = () => {
             </div>
             <div className="flex space-x-3">
               <Link
-                to="/forms/new"
+                to="/admin/forms/new"
                 className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors flex items-center gap-2"
               >
                 <PlusIcon className="w-4 h-4" />
@@ -250,7 +250,7 @@ const Dashboard = () => {
                   Recent Forms
                 </h3>
                 <Link
-                  to="/forms"
+                  to="/admin/forms"
                   className="text-blue-600 hover:text-blue-700 text-sm font-medium"
                 >
                   View All
@@ -262,7 +262,7 @@ const Dashboard = () => {
                 <div className="px-6 py-8 text-center text-gray-500">
                   <p>No forms created yet</p>
                   <Link
-                    to="/forms/new"
+                    to="/admin/forms/new"
                     className="text-blue-600 hover:text-blue-700 font-medium"
                   >
                     Create your first form
@@ -297,14 +297,14 @@ const Dashboard = () => {
                       </div>
                       <div className="flex items-center space-x-2 ml-4">
                         <Link
-                          to={`/forms/${form.id}/preview`}
+                          to={`/admin/forms/${form.id}/preview`}
                           className="text-gray-400 hover:text-gray-600"
                           title="Preview"
                         >
                           <EyeIcon className="w-4 h-4" />
                         </Link>
                         <Link
-                          to={`/forms/${form.id}/edit`}
+                          to={`/admin/forms/${form.id}/edit`}
                           className="text-blue-400 hover:text-blue-600"
                           title="Edit"
                         >
@@ -333,7 +333,7 @@ const Dashboard = () => {
                   Recent Submissions
                 </h3>
                 <Link
-                  to="/submissions"
+                  to="/manager-dashboard"
                   className="text-blue-600 hover:text-blue-700 text-sm font-medium"
                 >
                   View All
@@ -392,7 +392,7 @@ const Dashboard = () => {
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Link
-              to="/forms/new"
+              to="/admin/forms/new"
               className="block p-4 border border-gray-200 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors"
             >
               <div className="flex items-center">
@@ -407,7 +407,7 @@ const Dashboard = () => {
             </Link>
 
             <Link
-              to="/submit"
+              to="/submit-form"
               className="block p-4 border border-gray-200 rounded-lg hover:border-green-500 hover:bg-green-50 transition-colors"
             >
               <div className="flex items-center">
@@ -434,7 +434,7 @@ const Dashboard = () => {
             </Link>
 
             <Link
-              to="/manager"
+              to="/manager-dashboard"
               className="block p-4 border border-gray-200 rounded-lg hover:border-purple-500 hover:bg-purple-50 transition-colors"
             >
               <div className="flex items-center">

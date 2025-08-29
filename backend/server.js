@@ -79,6 +79,8 @@ app.listen(PORT, async () => {
   console.log(`Server running on port ${PORT}`);
   console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
   console.log(`Azure authentication enabled`);
+  console.log(`Azure AD App Client ID: ${process.env.AZURE_CLIENT_ID}`);
+  console.log(`Azure AD App Tenant ID: ${process.env.AZURE_TENANT_ID}`);
 
   // Test database connection
   const isConnected = await testConnection();

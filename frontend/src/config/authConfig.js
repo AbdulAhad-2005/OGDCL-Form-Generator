@@ -4,15 +4,10 @@ import { LogLevel } from "@azure/msal-browser";
 // Configuration object to be passed to MSAL instance on creation
 export const msalConfig = {
   auth: {
-    clientId:
-      import.meta.env.VITE_AZURE_CLIENT_ID ||
-      "b9a88302-8326-435f-8879-2dd8f4e9021b", // Your app registration client ID
-    authority: `https://login.microsoftonline.com/${
-      import.meta.env.VITE_AZURE_TENANT_ID ||
-      "ff6badc4-a1a9-458e-95e8-9088884c7ec9"
-    }`, // Allow any Microsoft account
-    redirectUri:
-      import.meta.env.VITE_AZURE_REDIRECT_URI || "http://localhost:3000", // Your redirect URI
+    clientId: "2a9e92c3-8012-4012-acdd-0b5b49d0bad5", // Your app registration client ID
+    authority:
+      "https://login.microsoftonline.com/f32c90a1-d49d-4f12-843b-20e8affe4fc3", // Allow any Microsoft account
+    redirectUri: "http://localhost:3000", // Your redirect URI
   },
   cache: {
     cacheLocation: "sessionStorage", // This configures where your cache will be stored
