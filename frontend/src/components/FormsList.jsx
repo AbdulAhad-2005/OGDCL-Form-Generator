@@ -159,7 +159,7 @@ const FormsList = () => {
                 </p>
               </div>
               <Link
-                to="/forms/new"
+                to="/admin/forms/new"
                 className="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
               >
                 <Plus className="h-4 w-4 mr-2" />
@@ -223,7 +223,7 @@ const FormsList = () => {
             </p>
             {forms.length === 0 && (
               <Link
-                to="/forms/new"
+                to="/admin/forms/new"
                 className="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
               >
                 <Plus className="h-4 w-4 mr-2" />
@@ -257,14 +257,14 @@ const FormsList = () => {
                       <div className="absolute right-0 mt-1 w-48 bg-white rounded-md shadow-lg z-10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                         <div className="py-1">
                           <Link
-                            to={`/forms/${form.id}/edit`}
+                            to={`/admin/forms/${form.id}/edit`}
                             className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                           >
                             <Edit3 className="h-4 w-4 mr-2" />
                             Edit
                           </Link>
                           <Link
-                            to={`/forms/${form.id}/preview`}
+                            to={`/admin/forms/${form.id}/preview`}
                             className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                           >
                             <Eye className="h-4 w-4 mr-2" />
@@ -298,7 +298,7 @@ const FormsList = () => {
                   </div>
 
                   {/* Content */}
-                  <Link to={`/forms/${form.id}/edit`} className="block">
+                  <Link to={`/admin/forms/${form.id}/edit`} className="block">
                     <h3 className="text-lg font-semibold text-gray-900 mb-2 hover:text-blue-600 transition-colors">
                       {form.title}
                     </h3>
@@ -325,14 +325,14 @@ const FormsList = () => {
                   {/* Actions */}
                   <div className="flex space-x-2">
                     <Link
-                      to={`/forms/${form.id}/edit`}
+                      to={`/admin/forms/${form.id}/edit`}
                       className="flex-1 inline-flex items-center justify-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
                     >
                       <Edit3 className="h-4 w-4 mr-1" />
                       Edit
                     </Link>
                     <Link
-                      to={`/forms/${form.id}/preview`}
+                      to={`/admin/forms/${form.id}/preview`}
                       className="flex-1 inline-flex items-center justify-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
                     >
                       <Eye className="h-4 w-4 mr-1" />

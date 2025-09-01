@@ -163,7 +163,7 @@ const EndUserHome = () => {
             {filteredForms.map((form) => (
               <Link
                 key={form.id}
-                to={`/submit/${form.id}`}
+                to={`/submit-form/${form.id}`}
                 className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden group"
               >
                 <div className="p-6">
