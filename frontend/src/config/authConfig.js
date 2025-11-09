@@ -1,6 +1,10 @@
 // Azure AD authentication configuration for MSAL
 import { LogLevel } from "@azure/msal-browser";
-import { AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_REDIRECT_URI } from "./constants";
+import {
+  AZURE_CLIENT_ID,
+  AZURE_TENANT_ID,
+  AZURE_REDIRECT_URI,
+} from "./constants";
 
 // Configuration object to be passed to MSAL instance on creation
 export const msalConfig = {
