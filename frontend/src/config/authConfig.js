@@ -1,13 +1,13 @@
 // Azure AD authentication configuration for MSAL
 import { LogLevel } from "@azure/msal-browser";
+import { AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_REDIRECT_URI } from "./constants";
 
 // Configuration object to be passed to MSAL instance on creation
 export const msalConfig = {
   auth: {
-    clientId: "2a9e92c3-8012-4012-acdd-0b5b49d0bad5", // Your app registration client ID
-    authority:
-      "https://login.microsoftonline.com/f32c90a1-d49d-4f12-843b-20e8affe4fc3", // Allow any Microsoft account
-    redirectUri: "http://localhost:3000", // Your redirect URI
+    clientId: AZURE_CLIENT_ID,
+    authority: `https://login.microsoftonline.com/${AZURE_TENANT_ID}`,
+    redirectUri: AZURE_REDIRECT_URI,
   },
   cache: {
     cacheLocation: "sessionStorage", // This configures where your cache will be stored
